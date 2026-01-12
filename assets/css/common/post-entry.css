@@ -1,0 +1,124 @@
+.first-entry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: auto;
+    margin: 0 0 var(--gap) 0;
+    padding: var(--gap) 0;
+}
+
+.first-entry .entry-header {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.first-entry .entry-header h1 {
+    font-size: 2rem;
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 0.25rem;
+}
+
+.first-entry .entry-content {
+    margin: 0.25rem 0;
+    font-size: 1rem;
+    line-height: var(--line-height-normal);
+    -webkit-line-clamp: 3;
+}
+
+.first-entry .entry-footer {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+.home-info .entry-content {
+    -webkit-line-clamp: unset;
+}
+
+.post-entry {
+    position: relative;
+    margin-bottom: 0;
+    padding: var(--gap) 0;
+    background: transparent;
+    border-radius: 0;
+    transition: all var(--transition-normal);
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-entry:last-of-type {
+    border-bottom: none;
+}
+
+.post-entry:hover {
+    background: transparent;
+    transform: none;
+}
+
+.tag-entry .entry-cover {
+    display: none;
+}
+
+.entry-header h2 {
+    font-size: 1.5rem;
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-bold);
+}
+
+.entry-content {
+    margin: 0.5rem 0;
+    color: var(--secondary);
+    font-size: 0.95rem;
+    line-height: var(--line-height-normal);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.entry-footer {
+    color: var(--secondary);
+    font-size: 0.85rem;
+}
+
+.entry-link {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.entry-hint {
+    color: var(--secondary);
+}
+
+.entry-hint-parent {
+    display: flex;
+    justify-content: space-between;
+}
+
+.entry-cover {
+    font-size: 0.95rem;
+    margin-bottom: var(--gap);
+    text-align: center;
+}
+
+.entry-cover img {
+    border-radius: var(--radius);
+    width: 100%;
+    height: auto;
+}
+
+.entry-cover a {
+    text-decoration: underline;
+    transition: color var(--transition-normal);
+}
+
+.entry-cover a:hover {
+    color: var(--secondary);
+}

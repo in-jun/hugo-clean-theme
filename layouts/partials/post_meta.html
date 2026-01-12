@@ -1,0 +1,17 @@
+{{- $scratch := newScratch -}}
+
+{{- if not .Date.IsZero -}}
+{{- $scratch.Add "meta" (slice (printf "<span title='%s'>%s</span>" (.Date) (.Date|time.Format ":date_long"))) -}}
+{{- end -}}
+
+{{- $scratch.Add "meta" (slice (printf "<span>%s</span>" (i18n "read_time" .ReadingTime|default (printf "%d min" .ReadingTime)))) -}}
+
+{{- $scratch.Add "meta" (slice (printf "<span>%s</span>" (i18n "words" .WordCount|default (printf "%d words" .WordCount)))) -}}
+
+{{- with (partial "author.html" .) -}}
+{{- $scratch.Add "meta" (slice (printf "<span>%s</span>" .)) -}}
+{{- end -}}
+
+{{- with ($scratch.Get "meta") -}}
+{{- delimit . "&nbsp;·&nbsp;"|safeHTML -}}
+{{- end -}}

@@ -1,0 +1,53 @@
+name = "Hugo Clean Theme"
+license = "MIT"
+licenselink = "https://github.com/in-jun/hugo-clean-theme/blob/master/LICENSE"
+description = "A minimalist monochrome Hugo theme focused on clean design and readability"
+homepage = "https://github.com/in-jun/hugo-clean-theme"
+demosite = "https://blog.injun.dev"
+tags = [
+  "monochrome",
+  "minimalist",
+  "clean",
+  "responsive",
+  "blog",
+  "fast",
+  "simple",
+  "white-mode",
+  "search",
+  "archive"
+]
+features = [
+  "monochrome-design",
+  "white-mode-only",
+  "responsive",
+  "mobile-first",
+  "fast-loading",
+  "minimalist",
+  "single-column",
+  "clean-typography",
+  "pretendard-font",
+  "blog",
+  "archive",
+  "search",
+  "fuzzy-search",
+  "table-of-contents",
+  "cover-images",
+  "responsive-images",
+  "code-highlighting",
+  "code-copy-button",
+  "anchor-links",
+  "opengraph",
+  "twitter-cards",
+  "json-ld",
+  "rss-feed",
+  "multilingual",
+  "floating-social-icons",
+  "edit-post-link",
+  "pagination",
+  "taxonomies"
+]
+min_version = "0.146.0"
+
+[author]
+  name = "In-Jun"
+  homepage = "https://blog.injun.dev"

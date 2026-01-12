@@ -1,0 +1,20 @@
+.terms-tags li {
+    display: inline-block;
+    margin: 0.75rem;
+    font-weight: var(--font-weight-normal);
+}
+
+.terms-tags a {
+    display: block;
+    padding: 0.5rem 1rem;
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all var(--transition-normal);
+}
+
+.terms-tags a:hover {
+    background: var(--primary);
+    color: var(--theme);
+    transform: translateY(-2px);
+}

@@ -1,0 +1,10 @@
+{{- if site.Params.floatingSocial }}
+<div class="floating-social">
+    {{- range site.Params.floatingSocial }}
+    <a href="{{ trim .url " " | safeURL }}" target="_blank" rel="noopener noreferrer me"
+        title="{{ (.title | default .name) | title }}" aria-label="{{ .name }}">
+        <i class="{{ .icon }}"></i>
+    </a>
+    {{- end }}
+</div>
+{{- end }}

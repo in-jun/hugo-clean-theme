@@ -1,0 +1,76 @@
+.main {
+    position: relative;
+    min-height: calc(100vh - var(--header-height));
+    max-width: var(--main-width);
+    margin: 0 auto;
+    padding: 0;
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 4rem;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--gap);
+}
+
+.pagination a {
+    color: var(--primary);
+    font-size: 0.9rem;
+    line-height: 2.25rem;
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 0 1rem;
+    transition: all var(--transition-normal);
+}
+
+.pagination a:hover {
+    background: var(--light-gray);
+    color: var(--primary);
+}
+
+.pagination .page-number {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+code {
+    direction: ltr;
+}
+
+div.highlight,
+pre {
+    position: relative;
+}
+
+.copy-code {
+    display: none;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(78, 78, 78, 0.8);
+    border-radius: var(--radius);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+    user-select: none;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.copy-code:hover {
+    background: rgba(78, 78, 78, 1);
+}
+
+div.highlight:hover .copy-code,
+pre:hover .copy-code {
+    display: block;
+}

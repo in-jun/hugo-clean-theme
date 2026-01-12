@@ -1,0 +1,55 @@
+<header class="header">
+  <div class="logo-lang">
+    {{- if site.Title -}}
+    <a href="{{ ""|absLangURL }}" class="logo" accesskey="h" title="{{ site.Title }} (Alt + H)">
+      {{- site.Title -}}
+    </a>
+    {{- end -}}
+    {{- $lang := .Lang -}}
+    {{- with .Translations -}}
+    {{- range . -}}
+    {{- if ne $lang .Lang -}}
+    <span class="separator">|</span>
+    <a href="{{- .Permalink -}}" class="lang-switch" title="{{ .Language.Params.languageAltTitle|default (.Language.LanguageName|emojify)|default (.Lang|title) }}" aria-label="{{ .Language.LanguageName|default (.Lang|title) }}">
+      {{- .Lang|title -}}
+    </a>
+    {{- end -}}
+    {{- end -}}
+    {{- else -}}
+    {{- range site.Home.Translations -}}
+    {{- if ne $lang .Lang -}}
+    <span class="separator">|</span>
+    <a href="{{- .Permalink -}}" class="lang-switch" title="{{ .Language.Params.languageAltTitle|default (.Language.LanguageName|emojify)|default (.Lang|title) }}" aria-label="{{ .Language.LanguageName|default (.Lang|title) }}">
+      {{- .Lang|title -}}
+    </a>
+    {{- end -}}
+    {{- end -}}
+    {{- end -}}
+  </div>
+  <nav>
+    {{- $currentPage := . -}}
+    <ul class="nav-menu">
+      {{- range site.Menus.main -}}
+      {{- $menuItemUrl := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL))|absLangURL -}}
+      {{- $pageUrl := $currentPage.Permalink|absLangURL -}}
+      {{- $isSearch := eq (site.GetPage .KeyName).Layout `search` -}}
+      <li>
+        <a href="{{ .URL|absLangURL }}" title="{{ .Title|default .Name }}{{- cond $isSearch (" (Alt + /)" | safeHTMLAttr) (""|safeHTMLAttr) -}}" {{- cond $isSearch (" accesskey=/"|safeHTMLAttr) (""|safeHTMLAttr) -}}>
+          <span{{- if eq $menuItemUrl $pageUrl }} class="active"{{- end -}}>
+            {{- .Pre -}}
+            {{- .Name -}}
+            {{- .Post -}}
+          </span>
+          {{- if (findRE "://" .URL) -}}&nbsp;
+          <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+            <path d="M15 3h6v6"></path>
+            <path d="M10 14L21 3"></path>
+          </svg>
+          {{- end -}}
+        </a>
+      </li>
+      {{- end -}}
+    </ul>
+  </nav>
+</header>

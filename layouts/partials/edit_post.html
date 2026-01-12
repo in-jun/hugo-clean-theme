@@ -1,0 +1,10 @@
+{{- if and (or .Params.editPost.URL site.Params.editPost.URL) (not (.Param "editPost.disabled")) -}}
+{{- $fileUrlPath := path.Join .File.Path -}}
+
+{{- if or .Params.author site.Params.author (not .Date.IsZero) .IsTranslated -}}&nbsp;|&nbsp;{{- end -}}
+<span>
+  <a href="{{ .Params.editPost.URL|default site.Params.editPost.URL }}/{{ $fileUrlPath }}" rel="noopener noreferrer edit" target="_blank">
+    Suggest Changes
+  </a>
+</span>
+{{- end -}}

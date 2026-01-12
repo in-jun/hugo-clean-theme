@@ -1,0 +1,53 @@
+:root {
+    /* Spacing System */
+    --gap: 1.5rem;              /* 24px */
+    --content-gap: 1.5rem;      /* 24px */
+    --section-gap: 4rem;        /* 64px */
+    --small-gap: 1rem;          /* 16px */
+
+    /* Layout Dimensions */
+    --nav-width: 1200px;
+    --main-width: 780px;
+    --header-height: 70px;
+
+    /* Border Radius */
+    --radius: 0;
+
+    /* Color Palette - Monochrome Design System */
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #666666;
+    --light-gray: #f5f5f5;
+    --border: #e0e0e0;
+
+    /* Semantic Color Assignments */
+    --theme: var(--white);
+    --entry: var(--white);
+    --primary: var(--black);
+    --secondary: var(--gray);
+    --tertiary: var(--border);
+    --content: var(--black);
+    --code-block-bg: var(--light-gray);
+    --code-bg: var(--light-gray);
+
+    /* Typography */
+    --font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                   system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
+                   "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji",
+                   "Segoe UI Symbol", sans-serif;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+    --line-height-tight: 1.1;
+    --line-height-normal: 1.6;
+    --line-height-relaxed: 1.8;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.6s ease;
+}
+
+.list {
+    background: var(--white);
+}

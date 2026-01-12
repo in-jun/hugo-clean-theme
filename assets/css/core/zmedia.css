@@ -1,0 +1,68 @@
+@media screen and (max-width: 768px) {
+    /* theme-vars */
+    :root {
+        --gap: 14px;
+    }
+
+    /* header */
+    .header {
+        padding: 0 1rem;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .separator {
+        font-size: 1rem;
+    }
+
+    .lang-switch {
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .nav-menu {
+        gap: 1rem;
+    }
+
+    .nav-menu a {
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    /* main */
+    .main {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* post-entry */
+    .first-entry {
+        min-height: auto;
+    }
+
+    /* archive */
+    .archive-month {
+        flex-direction: column;
+    }
+
+    .archive-year {
+        margin-top: 20px;
+    }
+
+    /* footer */
+    .footer {
+        padding: calc((var(--footer-height) - var(--gap) - 10px) / 2) var(--gap);
+    }
+}
+
+@media (prefers-reduced-motion) {
+    .terms-tags a:active,
+    .button:active,
+    .post-entry:active,
+    #searchResults .focus,
+    #searchResults li:active {
+        transform: none;
+    }
+}

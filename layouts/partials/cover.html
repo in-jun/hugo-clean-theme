@@ -1,0 +1,45 @@
+{{- with .cxt -}}
+{{- if (and .Params.cover.image (not $.isHidden)) -}}
+<figure class="entry-cover">
+  {{- $loading := cond $.IsSingle "eager" "lazy" -}}
+  {{- $prod := (hugo.IsProduction|or (eq site.Params.env "production")) -}}
+  {{- $alt := (.Params.cover.alt|default .Params.cover.caption|plainify) -}}
+
+  {{- $pageBundleCover := (.Resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) -}}
+  {{- $globalResourcesCover := (resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) -}}
+  {{- $cover := (or $pageBundleCover $globalResourcesCover) -}}
+
+  {{- $sizes := (slice "360" "480" "720" "1080" "1500") -}}
+  {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif") -}}
+  {{- if hugo.IsExtended -}}
+    {{- $processableFormats = $processableFormats|append "webp" -}}
+  {{- end -}}
+
+  {{- if $cover -}}
+    {{- if (and (in $processableFormats $cover.MediaType.SubType) (eq $prod true)) -}}
+      <img loading="{{ $loading }}"
+        srcset='{{- range $size := $sizes -}}
+          {{- if (ge $cover.Width $size) -}}
+            {{- printf "%s %s" (($cover.Resize (printf "%sx" $size)).Permalink) (printf "%sw," $size) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- printf "%s %dw" ($cover.Permalink) ($cover.Width) -}}'
+        src="{{ $cover.Permalink }}"
+        sizes="(min-width: 768px) 720px, 100vw"
+        width="{{ $cover.Width }}" height="{{ $cover.Height }}"
+        alt="{{ $alt }}">
+    {{- else -}}
+      <img loading="{{ $loading }}" src="{{ $cover.Permalink }}" alt="{{ $alt }}">
+    {{- end -}}
+  {{- else -}}
+    <img loading="{{ $loading }}" src="{{ (.Params.cover.image)|absURL }}" alt="{{ $alt }}">
+  {{- end -}}
+
+  {{- if $.IsSingle -}}
+    {{- with .Params.cover.caption -}}
+      <figcaption>{{ .|markdownify }}</figcaption>
+    {{- end -}}
+  {{- end -}}
+</figure>
+{{- end -}}
+{{- end -}}
