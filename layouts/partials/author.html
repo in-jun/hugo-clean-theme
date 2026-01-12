@@ -3,6 +3,8 @@
 {{- $authorType := (printf "%T" $author) -}}
 {{- if (or (eq $authorType "[]string") (eq $authorType "[]interface {}")) -}}
 {{- (delimit $author ", ") -}}
+{{- else if (eq $authorType "map[string]interface {}") -}}
+{{- $author.name -}}
 {{- else -}}
 {{- $author -}}
 {{- end -}}
