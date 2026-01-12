@@ -45,21 +45,10 @@
   "datePublished": {{ .PublishDate }},
   "dateModified": {{ .Lastmod }},
   {{- with (.Params.author|default site.Params.author) -}}
-  "author":
-    {{- if (or (eq (printf "%T" .) "[]string") (eq (printf "%T" .) "[]interface {}")) -}}
-  [{{- range $i, $v := . -}}
-  {{- if $i -}}, {{- end -}}
-  {
-    "@type": "Person",
-    "name": {{ $v }}
-  }
-  {{- end -}}],
-    {{- else -}}
-  {
+  "author": {
     "@type": "Person",
     "name": {{ . }}
   },
-    {{- end -}}
   {{- end -}}
   "mainEntityOfPage": {
     "@type": "WebPage",
