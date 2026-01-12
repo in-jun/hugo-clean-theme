@@ -26,9 +26,9 @@
     </image>
     {{- end -}}
     <generator>Hugo -- {{ hugo.Version }}</generator>
-    <language>{{ site.Language.LanguageCode }}</language>{{- with $authorEmail -}}
-    <managingEditor>{{- . -}}{{- with $authorName }} ({{ . }}){{- end -}}</managingEditor>{{- end -}}{{- with $authorEmail -}}
-    <webMaster>{{ . }}{{- with $authorName }} ({{ . }}){{- end -}}</webMaster>{{- end -}}{{- with site.Copyright -}}
+    <language>{{ site.Language.LanguageCode }}</language>{{- with $authorName -}}
+    <managingEditor>{{ . }}</managingEditor>
+    <webMaster>{{ . }}</webMaster>{{- end -}}{{- with site.Copyright -}}
     <copyright>{{ .|markdownify|plainify|strings.TrimPrefix "© " }}</copyright>{{- end -}}{{- if not .Date.IsZero -}}
     <lastBuildDate>{{ (index $pages.ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700"|safeHTML }}</lastBuildDate>{{- end -}}
     {{- with .OutputFormats.Get "RSS" -}}
