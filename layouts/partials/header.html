@@ -28,10 +28,10 @@
   </div>
   <nav>
     {{- $currentPage := . -}}
+    {{- $pageUrl := $currentPage.Permalink|absLangURL -}}
     <ul class="nav-menu">
       {{- range site.Menus.main -}}
       {{- $menuItemUrl := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL))|absLangURL -}}
-      {{- $pageUrl := $currentPage.Permalink|absLangURL -}}
       {{- $isSearch := eq (site.GetPage .KeyName).Layout `search` -}}
       <li>
         <a href="{{ .URL|absLangURL }}" title="{{ .Title|default .Name }}{{- cond $isSearch (" (Alt + /)" | safeHTMLAttr) (""|safeHTMLAttr) -}}" {{- cond $isSearch (" accesskey=/"|safeHTMLAttr) (""|safeHTMLAttr) -}}>

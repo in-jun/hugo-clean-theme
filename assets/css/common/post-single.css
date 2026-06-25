@@ -358,6 +358,8 @@
 }
 
 .paginav {
+    display: flex;
+    line-height: 2rem;
     background: var(--theme);
     border: 1px solid var(--border);
     border-radius: 0;
@@ -378,11 +380,6 @@ h6:hover .anchor {
     margin-inline-start: 0.5rem;
     font-weight: var(--font-weight-normal);
     user-select: none;
-}
-
-.paginav {
-    display: flex;
-    line-height: 2rem;
 }
 
 .paginav a {
