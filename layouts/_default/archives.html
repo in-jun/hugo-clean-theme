@@ -31,7 +31,7 @@
 {{- range $pages.GroupByPublishDate "2006" -}}
 {{- if ne .Key "0001" -}}
 <div class="archive-year">
-  {{- $year := replace .Key "0001" "" -}}
+  {{- $year := .Key -}}
   <h2 class="archive-year-header" id="{{ $year }}">
     <a class="archive-header-link" href="#{{ $year }}">
       {{- $year -}}
