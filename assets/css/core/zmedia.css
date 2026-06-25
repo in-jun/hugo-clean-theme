@@ -37,11 +37,6 @@
         padding-right: 1rem;
     }
 
-    /* post-entry */
-    .first-entry {
-        min-height: auto;
-    }
-
     /* archive */
     .archive-month {
         flex-direction: column;
@@ -50,16 +45,10 @@
     .archive-year {
         margin-top: 20px;
     }
-
-    /* footer */
-    .footer {
-        padding: calc((var(--footer-height) - var(--gap) - 10px) / 2) var(--gap);
-    }
 }
 
 @media (prefers-reduced-motion) {
     .terms-tags a:active,
-    .button:active,
     .post-entry:active,
     #searchResults .focus,
     #searchResults li:active {
