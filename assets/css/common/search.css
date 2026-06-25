@@ -14,6 +14,11 @@
     outline: none;
 }
 
+#searchbox input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
 #searchResults li {
     list-style: none;
     border-radius: 0;
@@ -48,6 +53,11 @@
     top: 0px;
     left: 0px;
     outline: none;
+}
+
+#searchResults a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
 }
 
 #searchResults .focus {
